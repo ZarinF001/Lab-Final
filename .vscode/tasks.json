@@ -1,0 +1,132 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Hostel: Install dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Hostel: Install frontend and backend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"install:all"
+			],
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Hostel: Setup local environment",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"setup:env"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Hostel: Seed database",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"seed"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Hostel: Start frontend and backend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install root npm packages",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Generate .env with private local secret",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"setup:env"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Regenerate local .env",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"setup:env"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install backend and frontend dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"install:all"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run backend unit tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build frontend application",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Attempt seed database records",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"seed"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
