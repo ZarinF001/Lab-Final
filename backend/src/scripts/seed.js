@@ -22,7 +22,7 @@ async function seed() {
       name: "Alex Warden",
       email: "warden@hostel.test",
       studentId: "WARDEN-001",
-      phone: "555-0100",
+      phone: "01710000001",
       passwordHash,
       role: "warden"
     },
@@ -30,7 +30,7 @@ async function seed() {
       name: "Sam Student",
       email: "student1@hostel.test",
       studentId: "STU-1001",
-      phone: "555-0101",
+      phone: "01710000002",
       passwordHash,
       role: "student",
       allocationState: "active"
@@ -39,7 +39,7 @@ async function seed() {
       name: "Taylor Student",
       email: "student2@hostel.test",
       studentId: "STU-1002",
-      phone: "555-0102",
+      phone: "01710000003",
       passwordHash,
       role: "student",
       allocationState: "pending"
@@ -48,7 +48,7 @@ async function seed() {
       name: "Jordan Student",
       email: "student3@hostel.test",
       studentId: "STU-1003",
-      phone: "555-0103",
+      phone: "01710000004",
       passwordHash,
       role: "student"
     }
@@ -82,10 +82,10 @@ async function seed() {
 
   console.log(
     `Seed complete: ${await User.countDocuments()} users (warden ${warden.email}), ` +
-      `${await Room.countDocuments()} rooms, ${await Allocation.countDocuments()} allocations, ` +
-      `${await Complaint.countDocuments()} complaint. Active allocation: ${allocations[0]._id}.`
+    `${await Room.countDocuments()} rooms, ${await Allocation.countDocuments()} allocations, ` +
+    `${await Complaint.countDocuments()} complaint. Active allocation: ${allocations[0]._id}.`
   );
-  console.log("Development login emails: warden@hostel.test, student1@hostel.test, student2@hostel.test, student3@hostel.test");
+  console.log("Sign in with email and the seed password. Warden: warden@hostel.test. Students: student1@hostel.test, student2@hostel.test, student3@hostel.test");
 }
 
 seed()
