@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { currentUser, devLogin } from "../controllers/authController.js";
 import {
   applyForRoom,
   approveRequest,
@@ -12,12 +11,16 @@ import {
 } from "../controllers/allocationController.js";
 import { availableRooms } from "../controllers/roomController.js";
 import { authenticate, requireRole } from "../middleware/auth.js";
+import authRoutes from "./authRoutes.js";
+import profileRoutes from "./profileRoutes.js";
+import wardenRoutes from "./wardenRoutes.js";
 
 const router = Router();
 
 router.get("/health", (_req, res) => res.json({ status: "ok" }));
-router.post("/auth/dev-login", devLogin);
-router.get("/auth/me", authenticate, currentUser);
+router.use("/auth", authRoutes);
+router.use("/profile", profileRoutes);
+router.use("/warden", wardenRoutes);
 router.get("/rooms/available", authenticate, requireRole("student"), availableRooms);
 
 router.post("/allocations/apply", authenticate, requireRole("student"), applyForRoom);

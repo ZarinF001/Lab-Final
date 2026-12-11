@@ -8,7 +8,7 @@ export async function authenticate(req, res, next) {
 
   try {
     const payload = jwt.verify(token, config.jwtSecret);
-    const user = await User.findById(payload.sub).select("_id name email studentId role");
+    const user = await User.findById(payload.sub).select("_id name email studentId phone role");
     if (!user) return res.status(401).json({ message: "Authentication required." });
     req.user = user;
     return next();
